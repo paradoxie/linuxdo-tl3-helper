@@ -1,0 +1,14 @@
+{
+  "name": "linuxdo-tl3-helper",
+  "private": true,
+  "version": "0.4.0",
+  "scripts": {
+    "check": "node --check src/background.js && node --check src/connect-sync.js && node --check src/parser.js && node --check src/popup.js && node --check src/widget.js",
+    "test": "node --test test/**/*.test.js",
+    "verify": "npm run check && npm test",
+    "package": "rm -rf dist && mkdir -p dist && zip -qr dist/linuxdo-tl3-helper-v0.4.0.zip manifest.json src README.md CHANGELOG.md package.json"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "LINUX DO TL3 Helper",
+  "version": "0.4.0",
+  "description": "Sync your Trust Level 3 progress from connect.linux.do and show what is still missing on linux.do.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://linux.do/*",
+    "https://connect.linux.do/*"
+  ],
+  "action": {
+    "default_title": "LINUX DO TL3 Helper",
+    "default_popup": "src/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://connect.linux.do/*"
+      ],
+      "js": [
+        "src/parser.js",
+        "src/connect-sync.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://linux.do/*"
+      ],
+      "js": [
+        "src/parser.js",
+        "src/widget.js"
+      ],
+      "css": [
+        "src/widget.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

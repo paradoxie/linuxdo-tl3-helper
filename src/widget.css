@@ -1,0 +1,209 @@
+/* ── Root: inline element inside .d-header .panel ── */
+#linuxdo-tl3-widget {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  z-index: 1000;
+}
+
+/* ── Trigger button (always visible in header) ── */
+#linuxdo-tl3-widget .ld-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, box-shadow 0.15s;
+  line-height: 1.2;
+}
+
+#linuxdo-tl3-widget .ld-trigger:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#linuxdo-tl3-widget .ld-trigger.ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+#linuxdo-tl3-widget .ld-trigger.warn {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+#linuxdo-tl3-widget .ld-trigger.empty {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+#linuxdo-tl3-widget .ld-trigger-arrow {
+  font-size: 10px;
+  transition: transform 0.2s;
+}
+
+#linuxdo-tl3-widget.ld-open .ld-trigger-arrow {
+  transform: rotate(180deg);
+}
+
+/* ── Dropdown panel ── */
+#linuxdo-tl3-widget .ld-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  color: #0f172a;
+}
+
+#linuxdo-tl3-widget.ld-open .ld-dropdown {
+  display: block;
+}
+
+#linuxdo-tl3-widget .ld-card {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+
+/* ── Header inside card ── */
+#linuxdo-tl3-widget .ld-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 8px;
+}
+
+#linuxdo-tl3-widget .ld-title {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+#linuxdo-tl3-widget .ld-subtitle {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* ── Body ── */
+#linuxdo-tl3-widget .ld-body {
+  padding: 0 14px 14px;
+}
+
+#linuxdo-tl3-widget .ld-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+#linuxdo-tl3-widget .ld-warning {
+  margin-bottom: 10px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: #fef3c7;
+  color: #b45309;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+#linuxdo-tl3-widget .ld-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#linuxdo-tl3-widget .ld-sync-link {
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#linuxdo-tl3-widget .ld-sync-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+#linuxdo-tl3-widget .ld-status.ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+#linuxdo-tl3-widget .ld-status.warn {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* ── Metric list ── */
+#linuxdo-tl3-widget .ld-list {
+  display: grid;
+  gap: 8px;
+}
+
+#linuxdo-tl3-widget .ld-item {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  padding: 10px;
+  background: #fff;
+}
+
+#linuxdo-tl3-widget .ld-item-label {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+#linuxdo-tl3-widget .ld-item-meta {
+  font-size: 11px;
+  color: #64748b;
+}
+
+#linuxdo-tl3-widget .ld-empty {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #475569;
+}
+
+#linuxdo-tl3-widget .ld-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* ── Fallback: when appended to documentElement (no header found) ── */
+html > #linuxdo-tl3-widget {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+}
+
+html > #linuxdo-tl3-widget .ld-dropdown {
+  bottom: calc(100% + 8px);
+  top: auto;
+  right: 0;
+}
