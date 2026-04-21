@@ -2,7 +2,7 @@
 
 Chrome extension for `linux.do` and `connect.linux.do`.
 
-[![CI](https://github.com/user/linuxdo-tl3-helper/actions/workflows/ci.yml/badge.svg)](https://github.com/user/linuxdo-tl3-helper/actions/workflows/ci.yml)
+[![CI](https://github.com/paradoxie/linuxdo-tl3-helper/actions/workflows/ci.yml/badge.svg)](https://github.com/paradoxie/linuxdo-tl3-helper/actions/workflows/ci.yml)
 
 ## Features
 
